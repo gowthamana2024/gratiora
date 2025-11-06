@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm p-4">
+      <h3 class="mb-3">List Surplus Food</h3>
+      <form method="post" enctype="multipart/form-data">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Food Name</label><input class="form-control" name="name" required></div>
+          <div class="col-md-6"><label class="form-label">Category</label><input class="form-control" name="category" placeholder="Rice, Bread, Curry"></div>
+          <div class="col-md-3"><label class="form-label">Quantity</label><input type="number" class="form-control" name="quantity" required></div>
+          <div class="col-md-3">
+            <label class="form-label">Unit</label>
+            <select class="form-select" name="unit">
+              <option value="servings">Servings</option>
+              <option value="kg">Kg</option>
+              <option value="packs">Packs</option>
+            </select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Expiry (date/time)</label><input type="datetime-local" class="form-control" name="expiry" required></div>
+          <div class="col-md-8"><label class="form-label">Pickup Address</label><input class="form-control" name="address" placeholder="Street & area"></div>
+          <div class="col-md-4"><label class="form-label">City</label><input class="form-control" name="city"></div>
+          <div class="col-md-12"><label class="form-label">Photo (optional)</label><input type="file" class="form-control" name="image" accept="image/*"></div>
+        </div>
+        <button class="btn btn-success mt-3"><i class="bi bi-cloud-upload"></i> Submit</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-link mt-3">Back</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

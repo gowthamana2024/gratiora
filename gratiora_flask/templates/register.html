@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm p-4">
+      <h3 class="mb-3">Create Account</h3>
+      <form method="post">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Full Name</label><input class="form-control" name="name" required></div>
+          <div class="col-md-6"><label class="form-label">Username</label><input class="form-control" name="username" required></div>
+          <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" name="email"></div>
+          <div class="col-md-6">
+            <label class="form-label">Role</label>
+            <select class="form-select" name="role" required>
+              <option value="donor">Donor</option>
+              <option value="ngo">NGO</option>
+              <option value="volunteer">Volunteer</option>
+            </select>
+          </div>
+          <div class="col-12"><label class="form-label">Password</label><input type="password" class="form-control" name="password" required></div>
+        </div>
+        <button class="btn btn-success mt-3">Register</button>
+        <a href="{{ url_for('login') }}" class="btn btn-link">Already have an account? Login</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

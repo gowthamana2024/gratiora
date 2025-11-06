@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Dashboard</h3>
+
+{% if user['role'] == 'donor' %}
+  <a class="btn btn-success mb-3" href="{{ url_for('donor_add') }}"><i class="bi bi-plus-circle"></i> List Surplus Food</a>
+  <div class="row g-3">
+    {% for f in data.my_foods %}
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          {% if f['image_path'] %}
+            <img src="{{ url_for('uploaded_file', filename=f['image_path']) }}" class="card-img-top" style="height:180px;object-fit:cover">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ f['name'] }}</h5>
+            <p class="card-text small mb-1">{{ f['category'] }} • {{ f['quantity'] }} {{ f['unit'] }}</p>
+            <p class="card-text small">Expiry: {{ f['expiry'] }} | {{ f['city'] }}</p>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p>No items yet. Click "List Surplus Food".</p>
+    {% endfor %}
+  </div>
+
+{% elif user['role'] == 'ngo' %}
+  <h5 class="mt-2">Available Surplus Near You</h5>
+  <div class="row g-3">
+    {% for f in data.pending_foods %}
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          {% if f['image_path'] %}
+            <img src="{{ url_for('uploaded_file', filename=f['image_path']) }}" class="card-img-top" style="height:180px;object-fit:cover">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ f['name'] }}</h5>
+            <p class="card-text small">{{ f['category'] }} • {{ f['quantity'] }} {{ f['unit'] }}</p>
+            <p class="card-text small">Donor: {{ f['donor_name'] }} • City: {{ f['city'] }}</p>
+            <form method="post" action="{{ url_for('ngo_accept', food_id=f['id']) }}">
+              <button class="btn btn-primary btn-sm"><i class="bi bi-check-circle"></i> Accept</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p>No pending items right now.</p>
+    {% endfor %}
+  </div>
+
+  <h5 class="mt-4">My Accepted Donations</h5>
+  <ul class="list-group">
+    {% for d in data.my_donations %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ d['food_name'] }}
+        <span class="badge bg-info text-dark">{{ d['status'] }}</span>
+      </li>
+    {% else %}
+      <li class="list-group-item">No accepted donations yet.</li>
+    {% endfor %}
+  </ul>
+
+{% elif user['role'] == 'volunteer' %}
+  <h5>Available to Pick Up</h5>
+  <ul class="list-group">
+    {% for d in data.available %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        #{{ d['id'] }} • {{ d['food_name'] }}
+        <form method="post" action="{{ url_for('volunteer_claim', donation_id=d['id']) }}">
+          <button class="btn btn-outline-primary btn-sm"><i class="bi bi-bicycle"></i> Mark Picked Up</button>
+        </form>
+      </li>
+    {% else %}
+      <li class="list-group-item">Nothing to pick up right now.</li>
+    {% endfor %}
+  </ul>
+
+  <h5 class="mt-4">My Deliveries</h5>
+  <ul class="list-group">
+    {% for d in data.mine %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        #{{ d['id'] }} • {{ d['food_name'] }}
+        <div>
+          <span class="badge bg-secondary me-2">{{ d['status'] }}</span>
+          {% if d['status'] != 'delivered' %}
+          <form class="d-inline" method="post" action="{{ url_for('volunteer_deliver', donation_id=d['id']) }}">
+            <button class="btn btn-success btn-sm"><i class="bi bi-check2-circle"></i> Mark Delivered</button>
+          </form>
+          {% endif %}
+        </div>
+      </li>
+    {% else %}
+      <li class="list-group-item">No deliveries yet.</li>
+    {% endfor %}
+  </ul>
+
+{% else %}
+  <p>Admin view coming soon.</p>
+{% endif %}
+{% endblock %}
